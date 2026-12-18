@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CASHEYE | Search Nigerian Public Officials</title>
+<style>
+:root{--bg:#090a0d;--panel:#141820;--gold:#d9ad55;--text:#f3f4f6;--muted:#aab1bd;--line:#2a303b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Arial,sans-serif}
+header{padding:24px max(18px,calc((100% - 1160px)/2));background:#17140f;border-bottom:1px solid var(--line)}
+.brand{font-size:28px;letter-spacing:4px;font-weight:800;color:var(--gold)}.tag,.muted{color:var(--muted)}
+main{max-width:1160px;margin:26px auto;padding:0 16px}.notice{background:#211c12;border:1px solid #5a4724;color:#ead9b4;border-radius:11px;padding:14px}
+h1{font-size:27px;margin:20px 0 5px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.stat b{display:block;font-size:25px;color:var(--gold)}.stat span{font-size:13px;color:var(--muted)}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.searchrow input{flex:1;min-width:200px;padding:13px;border:1px solid var(--line);border-radius:9px;background:#191e27;color:white;font:inherit}
+.btn{display:inline-block;background:#211c12;color:var(--gold);border:1px solid #70582d;padding:12px 15px;border-radius:9px;text-decoration:none;font-weight:bold}
+.btn:hover{background:#302719}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs a{color:var(--text);text-decoration:none;border:1px solid var(--line);padding:9px 12px;border-radius:9px}.tabs a:hover{color:var(--gold);border-color:var(--gold)}
+iframe{width:100%;height:900px;border:1px solid var(--line);border-radius:12px;background:white}
+.small{font-size:12px;color:var(--muted)}footer{max-width:1160px;margin:28px auto;padding:20px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:650px){.stats{grid-template-columns:1fr}.searchrow{display:grid}.searchrow input{width:100%}iframe{height:780px}}
+</style></head>
+<body>
+<header><div class="brand">◉ CASHEYE</div><div class="tag">See the money. Track the movement. Demand accountability.</div></header>
+<main>
+<div class="notice"><b>National officials search:</b> Search and browse the published Nigerian officials directory below. It currently reports 919 listed officials, but its publisher says coverage is still growing. A missing name does not prove that an office is vacant.</div>
+<h1>Find a Nigerian public official</h1><div class="muted">Search by person's name, office, state, constituency or local government.</div>
+<section class="stats"><div class="stat"><b>919</b><span>Officials listed by the external directory at the time checked</span></div><div class="stat"><b>36 + FCT</b><span>States and Federal Capital Territory</span></div><div class="stat"><b>774</b><span>Local government areas</span></div></section>
+<div class="searchrow">
+<input id="q" placeholder="Enter a politician's name, e.g. governor, senator, commissioner…" aria-label="Search public officials">
+<a class="btn" id="searchBtn" href="https://publicoffice.ng/officials" target="_blank" rel="noopener">Search directory ↗</a>
+</div>
+<div class="tabs">
+<a href="https://publicoffice.ng/officials" target="_blank" rel="noopener">All officials</a>
+<a href="https://publicoffice.ng/federal" target="_blank" rel="noopener">Federal</a>
+<a href="https://publicoffice.ng/state" target="_blank" rel="noopener">State</a>
+<a href="https://publicoffice.ng/lga" target="_blank" rel="noopener">Local government</a>
+<a href="https://www.nass.gov.ng/mps/senators" target="_blank" rel="noopener">Official Senate directory</a>
+<a href="https://www.nass.gov.ng/themes/newnass/reps.html" target="_blank" rel="noopener">Official House directory</a>
+</div>
+<div class="panel">
+<h2>Directory results</h2>
+<p class="small">The full directory is displayed below when the source website permits embedding. Use its own name/office and state filters. If it does not load here, tap “Open full directory” and search there.</p>
+<p><a class="btn" href="https://publicoffice.ng/officials" target="_blank" rel="noopener">Open full directory ↗</a></p>
+<iframe src="https://publicoffice.ng/officials" title="Public officials directory" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+<div class="panel" style="margin-top:16px"><h2>CASHEYE verification rules</h2>
+<ul><li>Names and current offices must be checked against reliable public sources.</li><li>Show age only when a reliable public date of birth is available; otherwise say “Not publicly verified”.</li><li>Display the source and date checked on every profile.</li><li>Do not publish private bank details, BVN, NIN, home addresses or private information about children.</li><li>Do not treat allegations or unusual payments as proof of wrongdoing.</li></ul></div>
+</main>
+<footer>CASHEYE is an independent directory prototype. The embedded records are supplied by PublicOffice.ng, not independently verified by CASHEYE. The source includes current and former officeholders and states that its coverage is growing. This page is not connected to government or bank databases.</footer>
+<script>
+const q=document.getElementById('q'),b=document.getElementById('searchBtn');
+function update(){const term=q.value.trim();b.href='https://publicoffice.ng/officials'+(term?'?q='+encodeURIComponent(term):'');}
+q.addEventListener('input',update);q.addEventListener('keydown',e=>{if(e.key==='Enter'){update();window.open(b.href,'_blank','noopener');}});
+</script></body></html>
