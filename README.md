@@ -1,2 +1,2 @@
-# CASHEYE-
+# CASHEYE
 Transparency app
